@@ -31,9 +31,45 @@ Head: 2 - > 2 - > 2 - > 2 - > 2
 - **Expected Time Complexity:** O(n)
 - **Expected Auxiliary Space Complexity:** O(1)
 
-### Accepted Solutions (1)
+### Accepted Solutions (2)
 
 #### Solution 1 (Java)
+
+- **Submitted:** 2026-11-27 22:41:20
+- **Status:** Correct
+- **Marks:** 0
+
+```java
+/* Structure of linked list Node
+class Node {
+    int data;
+    Node next;
+
+    Node(int d) {
+      data = d;
+      next = null;
+    }
+}
+*/
+class Solution {
+    Node removeDuplicates(Node head) {
+        // code here
+        Node current = head;
+        while(current!=null && current.next!=null)
+        {
+            if(current.data == current.next.data)
+            {
+                current.next = current.next.next;
+            }else{
+                current = current.next;
+            }
+        }
+        return head;
+    }
+}
+```
+
+#### Solution 2 (Java)
 
 - **Submitted:** 2026-11-27 22:32:43
 - **Status:** Correct
@@ -82,4 +118,4 @@ class Solution {
 }
 ```
 
-*Generated on: 11/27/2026, 10:33:14 PM*
+*Generated on: 11/27/2026, 10:41:52 PM*
