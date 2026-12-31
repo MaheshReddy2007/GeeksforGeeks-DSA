@@ -35,9 +35,70 @@ root = [1, 2, 3, 4, 5, 6, 7], target = 3, k = 1 Output: [1, 6, 7]Explanation: No
 - **Expected Time Complexity:** O(n log n)
 - **Expected Auxiliary Space Complexity:** O(n)
 
-### Accepted Solutions (1)
+### Accepted Solutions (2)
 
 #### Solution 1 (Java)
+
+- **Submitted:** 2026-12-31 13:58:55
+- **Status:** Correct
+- **Marks:** 0
+
+```java
+/* Structure of Binary Tree Node
+class Node {
+    public int data;
+    public Node left;
+    public Node right;
+
+    public Node(int val) {
+        data = val;
+        left = null;
+        right = null;
+    }
+};
+*/
+class Solution {
+    HashMap<Node,Node> map = new HashMap<>();
+    Node myTarget = null;
+    public ArrayList<Integer> kDistanceNodes(Node root, int target, int k) {
+        buildParent(root,null,target);
+        ArrayList<Integer> list = new ArrayList<>();
+        ArrayDeque<Node> queue = new ArrayDeque<>();
+        HashSet<Node> visited = new HashSet<>();
+        visited.add(myTarget);
+        queue.offer(myTarget);
+        while(!queue.isEmpty())
+        {
+            if(k == 0) break;
+            int size = queue.size();
+            for(int i=0;i<size;i++)
+            {
+                Node current = queue.poll();
+                if(current.left!=null && visited.add(current.left)) queue.offer(current.left);
+                if(current.right!=null && visited.add(current.right)) queue.offer(current.right);
+                if(map.get(current)!=null && visited.add(map.get(current))) queue.offer(map.get(current));
+            }
+            k--;
+        }
+        while(!queue.isEmpty())
+        {
+            list.add(queue.poll().data);
+        }
+        Collections.sort(list);
+        return list;
+    }
+    private void buildParent(Node root,Node parent,int target)
+    {
+        if(root == null) return;
+        if(root.data == target) myTarget = root;
+        map.put(root,parent);
+        buildParent(root.left,root,target);
+        buildParent(root.right,root,target);
+    }
+}
+```
+
+#### Solution 2 (Java)
 
 - **Submitted:** 2026-12-29 20:09:09
 - **Status:** Correct
@@ -133,4 +194,4 @@ class Solution {
 }
 ```
 
-*Generated on: 12/29/2026, 8:11:10 PM*
+*Generated on: 12/31/2026, 1:59:49 PM*
